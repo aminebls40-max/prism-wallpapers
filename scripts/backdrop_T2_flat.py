@@ -65,7 +65,7 @@ CARD_RADIUS = 8     # Corner rounding radius of individual tiles (px)
 COL_STAGGER = 0.35  # Fraction of height to shift odd-numbered columns down
 
 # -- Image Spacing & Transitions
-FADE_LEFT = 0.30    # Left side opacity (dim)
+FADE_LEFT = 1.00    # Left side opacity (dim)
 FADE_RIGHT = 1.00   # Right side opacity (bright)
 
 # Random chance for a tile to ignore its default column aspect ratio (0.0 to 1.0)
@@ -77,7 +77,7 @@ POV_X = 0
 # Range: -1.0 to 1.0. Sets vertical camera position. (-1.0 = top edge is closest/flat)
 POV_Y = 0
 # Intensity of perspective distortion (0.0 = no warp, 0.3 to 0.5 = natural perspective)
-WARP_STRENGTH = 0.37
+WARP_STRENGTH = 0.0
 
 # ── Flat Mode Tiling & Positioning Settings ──────────────────────────────────
 # (Applies only when POV_X = 0.0 and POV_Y = 0.0)
@@ -86,7 +86,7 @@ OFFSET_X = 335        # Shift left/right in pixels (at 1080p, auto-scales for 4K
 OFFSET_Y = 100       # Shift up/down in pixels (at 1080p, auto-scales for 4K)
 
 # -- Depth of Field Blur Settings
-DOF_BLUR_MAX = 10.0 # Max blur radius. 0 disables the effect entirely.
+DOF_BLUR_MAX = 0.0 # Max blur radius. 0 disables the effect entirely.
 DOF_FOCUS_X = 0.75  # Horizontal position of focus point (0.0 to 1.0)
 DOF_FOCUS_Y = 0.25  # Vertical position of focus point (0.0 to 1.0)
 DOF_FALLOFF = 1.5   # Decay rate of visual clarity away from the focal point
@@ -879,7 +879,7 @@ def _apply_gradient(canvas, accent, show_gradient=True):
     left_side = grad_left(w // 4, h // 4).resize((w, h), Image.BILINEAR)
     bottom_side = grad_bottom(w // 4, h // 4).resize((w, h), Image.BILINEAR)
     
-    result = Image.alpha_composite(canvas, left_side)
+    result = canvas
     result = Image.alpha_composite(result, bottom_side)
     result = Image.alpha_composite(result, accent_glow(w, h))
     return result
